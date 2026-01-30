@@ -1,0 +1,203 @@
+<header class="header" [class.scrolled]="isScrolled()">
+    <nav class="nav container">
+        <!-- Logo -->
+        <a routerLink="/" class="logo" (click)="closeMobileMenu()">
+            <span class="logo__icon">
+                <i class="fas fa-gem"></i>
+            </span>
+            <span class="logo__text gradient-text">{{ 'APP.NAME' | translate }}</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="nav__menu">
+            <li class="nav__item">
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav__link">
+                    {{ 'NAV.HOME' | translate }}
+                </a>
+            </li>
+            <li class="nav__item">
+                <a routerLink="/browse" routerLinkActive="active" class="nav__link">
+                    {{ 'NAV.BROWSE' | translate }}
+                </a>
+            </li>
+            <li class="nav__item dropdown">
+                <span class="nav__link">
+                    {{ 'NAV.DRESSES' | translate }}
+                    <i class="fas fa-chevron-down"></i>
+                </span>
+                <ul class="dropdown__menu">
+                    <li><a routerLink="/browse" [queryParams]="{category: 'dress', type: 'wedding_dress'}">Wedding
+                            Dresses</a></li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'dress', type: 'evening_dress'}">Evening
+                            Dresses</a></li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'dress', type: 'cocktail_dress'}">Cocktail
+                            Dresses</a></li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'dress', type: 'casual_dress'}">Casual
+                            Dresses</a></li>
+                </ul>
+            </li>
+            <li class="nav__item dropdown">
+                <span class="nav__link">
+                    {{ 'NAV.SUITS' | translate }}
+                    <i class="fas fa-chevron-down"></i>
+                </span>
+                <ul class="dropdown__menu">
+                    <li><a routerLink="/browse" [queryParams]="{category: 'suit', type: 'formal_suit'}">Formal Suits</a>
+                    </li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'suit', type: 'wedding_suit'}">Wedding
+                            Suits</a></li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'suit', type: 'tuxedo'}">Tuxedos</a></li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'suit', type: 'casual_suit'}">Casual Suits</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav__item">
+                <a routerLink="/how-it-works" routerLinkActive="active" class="nav__link">
+                    {{ 'NAV.HOW_IT_WORKS' | translate }}
+                </a>
+            </li>
+        </ul>
+
+        <!-- Right Actions -->
+        <div class="nav__actions">
+            <!-- Search Button -->
+            <button class="btn-icon" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button class="btn-icon" (click)="toggleTheme()"
+                [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+                <i [class]="themeService.isDark() ? 'fas fa-sun' : 'fas fa-moon'"></i>
+            </button>
+
+            <!-- Language Toggle -->
+            <button class="btn-icon lang-toggle" (click)="toggleLanguage()">
+                {{ languageService.isArabic() ? 'EN' : 'عربي' }}
+            </button>
+
+            <!-- User Actions -->
+            @if (authService.isAuthenticated()) {
+            <!-- Wishlist -->
+            <a routerLink="/wishlist" class="btn-icon" aria-label="Wishlist">
+                <i class="fas fa-heart"></i>
+            </a>
+
+            <!-- User Menu -->
+            <div class="user-menu" (clickOutside)="closeUserMenu()">
+                <button class="user-menu__trigger" (click)="toggleUserMenu()">
+                    <div class="user-menu__avatar">
+                        @if (authService.user()?.profileImageUrl) {
+                        <img [src]="authService.user()?.profileImageUrl" [alt]="authService.user()?.fullName">
+                        } @else {
+                        <i class="fas fa-user"></i>
+                        }
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+
+                @if (userMenuOpen()) {
+                <div class="user-menu__dropdown animate-fade-in-down">
+                    <div class="user-menu__header">
+                        <span class="user-menu__name">{{ authService.user()?.fullName }}</span>
+                        <span class="user-menu__email">{{ authService.user()?.email }}</span>
+                    </div>
+
+                    <ul class="user-menu__list">
+                        <li>
+                            <a routerLink="/profile" (click)="closeUserMenu()">
+                                <i class="fas fa-user"></i>
+                                {{ 'NAV.PROFILE' | translate }}
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/my-rentals" (click)="closeUserMenu()">
+                                <i class="fas fa-box"></i>
+                                {{ 'NAV.MY_RENTALS' | translate }}
+                            </a>
+                        </li>
+
+                        @if (authService.isVendor()) {
+                        <li>
+                            <a routerLink="/vendor" (click)="closeUserMenu()">
+                                <i class="fas fa-store"></i>
+                                {{ 'VENDOR.DASHBOARD' | translate }}
+                            </a>
+                        </li>
+                        }
+
+                        @if (authService.isAdmin()) {
+                        <li>
+                            <a routerLink="/admin" (click)="closeUserMenu()">
+                                <i class="fas fa-cog"></i>
+                                {{ 'ADMIN.DASHBOARD' | translate }}
+                            </a>
+                        </li>
+                        }
+
+                        <li class="divider"></li>
+
+                        <li>
+                            <button (click)="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                {{ 'NAV.LOGOUT' | translate }}
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                }
+            </div>
+            } @else {
+            <a routerLink="/auth/login" class="btn btn-ghost">
+                {{ 'NAV.LOGIN' | translate }}
+            </a>
+            <a routerLink="/auth/register" class="btn btn-primary">
+                {{ 'NAV.REGISTER' | translate }}
+            </a>
+            }
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+                <span [class.open]="mobileMenuOpen()"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    @if (mobileMenuOpen()) {
+    <div class="mobile-nav animate-fade-in-down">
+        <ul class="mobile-nav__menu">
+            <li>
+                <a routerLink="/" (click)="closeMobileMenu()">{{ 'NAV.HOME' | translate }}</a>
+            </li>
+            <li>
+                <a routerLink="/browse" (click)="closeMobileMenu()">{{ 'NAV.BROWSE' | translate }}</a>
+            </li>
+            <li>
+                <a routerLink="/browse" [queryParams]="{category: 'dress'}" (click)="closeMobileMenu()">
+                    {{ 'NAV.DRESSES' | translate }}
+                </a>
+            </li>
+            <li>
+                <a routerLink="/browse" [queryParams]="{category: 'suit'}" (click)="closeMobileMenu()">
+                    {{ 'NAV.SUITS' | translate }}
+                </a>
+            </li>
+            <li>
+                <a routerLink="/how-it-works" (click)="closeMobileMenu()">{{ 'NAV.HOW_IT_WORKS' | translate }}</a>
+            </li>
+
+            @if (!authService.isAuthenticated()) {
+            <li class="mobile-nav__auth">
+                <a routerLink="/auth/login" class="btn btn-outline" (click)="closeMobileMenu()">
+                    {{ 'NAV.LOGIN' | translate }}
+                </a>
+                <a routerLink="/auth/register" class="btn btn-primary" (click)="closeMobileMenu()">
+                    {{ 'NAV.REGISTER' | translate }}
+                </a>
+            </li>
+            }
+        </ul>
+    </div>
+    }
+</header>

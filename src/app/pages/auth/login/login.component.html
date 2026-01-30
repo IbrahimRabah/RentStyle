@@ -1,0 +1,142 @@
+<div class="auth-page">
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding">
+            <div class="auth-branding__content">
+                <a routerLink="/" class="auth-logo">
+                    <span class="auth-logo__icon">
+                        <i class="fas fa-gem"></i>
+                    </span>
+                    <span class="auth-logo__text">{{ 'APP.NAME' | translate }}</span>
+                </a>
+
+                <h1>Welcome Back</h1>
+                <p>Sign in to continue renting designer fashion</p>
+
+                <div class="auth-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Access your wishlist</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Track your rentals</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Quick checkout</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-branding__decoration">
+                <div class="circle circle--1"></div>
+                <div class="circle circle--2"></div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="auth-form-wrapper">
+            <div class="auth-form-content">
+                <div class="auth-form-header">
+                    <h2>{{ 'AUTH.LOGIN' | translate }}</h2>
+                    <p>
+                        {{ 'AUTH.NO_ACCOUNT' | translate }}
+                        <a routerLink="/auth/register">{{ 'AUTH.REGISTER' | translate }}</a>
+                    </p>
+                </div>
+
+                <!-- Error Message -->
+                @if (error()) {
+                <div class="alert alert-error animate-fade-in">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>{{ error() }}</span>
+                </div>
+                }
+
+                <!-- Login Form -->
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="form-label" for="email">{{ 'AUTH.EMAIL' | translate }}</label>
+                        <div class="input-wrapper" [class.error]="f['email'].invalid && f['email'].touched">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" formControlName="email" class="form-input"
+                                placeholder="name@example.com" autocomplete="email">
+                        </div>
+                        @if (f['email'].invalid && f['email'].touched) {
+                        <span class="form-error">
+                            @if (f['email'].errors?.['required']) {
+                            Email is required
+                            } @else if (f['email'].errors?.['email']) {
+                            Please enter a valid email
+                            }
+                        </span>
+                        }
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label class="form-label" for="password">{{ 'AUTH.PASSWORD' | translate }}</label>
+                            <a routerLink="/auth/forgot-password" class="form-link">
+                                {{ 'AUTH.FORGOT_PASSWORD' | translate }}
+                            </a>
+                        </div>
+                        <div class="input-wrapper" [class.error]="f['password'].invalid && f['password'].touched">
+                            <i class="fas fa-lock"></i>
+                            <input [type]="showPassword() ? 'text' : 'password'" id="password"
+                                formControlName="password" class="form-input" placeholder="Enter your password"
+                                autocomplete="current-password">
+                            <button type="button" class="input-toggle" (click)="togglePasswordVisibility()">
+                                <i [class]="showPassword() ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                            </button>
+                        </div>
+                        @if (f['password'].invalid && f['password'].touched) {
+                        <span class="form-error">
+                            @if (f['password'].errors?.['required']) {
+                            Password is required
+                            } @else if (f['password'].errors?.['minlength']) {
+                            Password must be at least 6 characters
+                            }
+                        </span>
+                        }
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="form-group form-checkbox">
+                        <label class="checkbox-label">
+                            <input type="checkbox" formControlName="rememberMe">
+                            <span class="checkbox-custom"></span>
+                            <span>{{ 'AUTH.REMEMBER_ME' | translate }}</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" [disabled]="loading()">
+                        @if (loading()) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading...
+                        } @else {
+                        <i class="fas fa-sign-in-alt"></i>
+                        {{ 'AUTH.LOGIN' | translate }}
+                        }
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span>{{ 'AUTH.OR_LOGIN_WITH' | translate }}</span>
+                </div>
+
+                <!-- Social Login -->
+                <div class="social-login">
+                    <button type="button" class="btn btn-social btn-google" (click)="loginWithGoogle()">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

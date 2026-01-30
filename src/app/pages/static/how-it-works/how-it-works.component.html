@@ -1,0 +1,106 @@
+<div class="how-it-works-page">
+    <!-- Hero Section -->
+    <section class="hiw-hero">
+        <div class="container">
+            <div class="hiw-hero__content">
+                <h1 class="gradient-text">{{ 'NAV.HOW_IT_WORKS' | translate }}</h1>
+                <p>Renting designer fashion has never been easier. Follow these simple steps to get started.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="hiw-steps section">
+        <div class="container">
+            <div class="steps-grid">
+                @for (step of steps; track step.number; let i = $index) {
+                <div class="step-card animate-fade-in-up" [style.animation-delay]="i * 0.1 + 's'">
+                    <div class="step-card__number">{{ step.number }}</div>
+                    <div class="step-card__icon">
+                        <i [class]="step.icon"></i>
+                    </div>
+                    <h3 class="step-card__title">{{ step.title }}</h3>
+                    <p class="step-card__description">{{ step.description }}</p>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- For Renters Section -->
+    <section class="for-renters section">
+        <div class="container">
+            <div class="for-renters__content">
+                <div class="for-renters__text">
+                    <h2>For Renters</h2>
+                    <p>Looking stunning for your special occasion doesn't have to break the bank. With RentStyle, you
+                        can:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Access designer fashion at a fraction of the cost</li>
+                        <li><i class="fas fa-check-circle"></i> Choose from hundreds of dresses and suits</li>
+                        <li><i class="fas fa-check-circle"></i> Enjoy hassle-free delivery and returns</li>
+                        <li><i class="fas fa-check-circle"></i> Create a new look for every occasion</li>
+                    </ul>
+                    <a routerLink="/browse" class="btn btn-primary btn-lg">
+                        Start Browsing
+                    </a>
+                </div>
+                <div class="for-renters__image">
+                    <img src="assets/images/for-renters.jpg" alt="Renter" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Vendors Section -->
+    <section class="for-vendors section">
+        <div class="container">
+            <div class="for-vendors__content">
+                <div class="for-vendors__image">
+                    <img src="assets/images/for-vendors.jpg" alt="Vendor" loading="lazy">
+                </div>
+                <div class="for-vendors__text">
+                    <h2>For Vendors</h2>
+                    <p>Turn your wardrobe into income. As a RentStyle vendor, you can:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> List your designer items for rent</li>
+                        <li><i class="fas fa-check-circle"></i> Set your own prices</li>
+                        <li><i class="fas fa-check-circle"></i> Reach thousands of potential renters</li>
+                        <li><i class="fas fa-check-circle"></i> Manage everything from your dashboard</li>
+                    </ul>
+                    <a routerLink="/auth/register" [queryParams]="{role: 'vendor'}" class="btn btn-primary btn-lg">
+                        Become a Vendor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section section">
+        <div class="container container-md">
+            <div class="section-header section-header--center">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                @for (faq of faqs; track faq.question) {
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>{{ faq.question }}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </details>
+                }
+            </div>
+
+            <div class="faq-cta">
+                <p>Still have questions?</p>
+                <a routerLink="/contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+</div>

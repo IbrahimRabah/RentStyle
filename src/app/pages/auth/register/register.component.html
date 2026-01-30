@@ -1,0 +1,230 @@
+<div class="auth-page">
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding">
+            <div class="auth-branding__content">
+                <a routerLink="/" class="auth-logo">
+                    <span class="auth-logo__icon">
+                        <i class="fas fa-gem"></i>
+                    </span>
+                    <span class="auth-logo__text">{{ 'APP.NAME' | translate }}</span>
+                </a>
+
+                <h1>Join RentStyle</h1>
+                <p>Create an account to start renting or listing designer fashion</p>
+
+                <div class="auth-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Free registration</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Secure platform</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-branding__decoration">
+                <div class="circle circle--1"></div>
+                <div class="circle circle--2"></div>
+            </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="auth-form-wrapper">
+            <div class="auth-form-content">
+                <div class="auth-form-header">
+                    <h2>{{ 'AUTH.REGISTER' | translate }}</h2>
+                    <p>
+                        {{ 'AUTH.HAS_ACCOUNT' | translate }}
+                        <a routerLink="/auth/login">{{ 'AUTH.LOGIN' | translate }}</a>
+                    </p>
+                </div>
+
+                <!-- Error Message -->
+                @if (error()) {
+                <div class="alert alert-error animate-fade-in">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>{{ error() }}</span>
+                </div>
+                }
+
+                <!-- Register Form -->
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+                    <!-- Role Selection -->
+                    <div class="form-group">
+                        <label class="form-label">{{ 'AUTH.REGISTER_AS' | translate }}</label>
+                        <div class="role-selector">
+                            <label class="role-option">
+                                <input type="radio" formControlName="role" value="renter">
+                                <div class="role-card">
+                                    <div class="role-card__icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <span class="role-card__label">{{ 'AUTH.RENTER' | translate }}</span>
+                                </div>
+                            </label>
+
+                            <label class="role-option">
+                                <input type="radio" formControlName="role" value="vendor">
+                                <div class="role-card">
+                                    <div class="role-card__icon">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <span class="role-card__label">{{ 'AUTH.VENDOR' | translate }}</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">{{ 'AUTH.FULL_NAME' | translate }}</label>
+                        <div class="input-wrapper" [class.error]="f['fullName'].invalid && f['fullName'].touched">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="fullName" formControlName="fullName" class="form-input"
+                                placeholder="Enter your full name" autocomplete="name">
+                        </div>
+                        @if (f['fullName'].invalid && f['fullName'].touched) {
+                        <span class="form-error">
+                            @if (f['fullName'].errors?.['required']) {
+                            Full name is required
+                            } @else if (f['fullName'].errors?.['minlength']) {
+                            Name must be at least 2 characters
+                            }
+                        </span>
+                        }
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="form-label" for="email">{{ 'AUTH.EMAIL' | translate }}</label>
+                        <div class="input-wrapper" [class.error]="f['email'].invalid && f['email'].touched">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" formControlName="email" class="form-input"
+                                placeholder="name@example.com" autocomplete="email">
+                        </div>
+                        @if (f['email'].invalid && f['email'].touched) {
+                        <span class="form-error">
+                            @if (f['email'].errors?.['required']) {
+                            Email is required
+                            } @else if (f['email'].errors?.['email']) {
+                            Please enter a valid email
+                            }
+                        </span>
+                        }
+                    </div>
+
+                    <!-- Phone (Optional) -->
+                    <div class="form-group">
+                        <label class="form-label" for="phone">
+                            {{ 'AUTH.PHONE' | translate }}
+                            <span class="optional">(Optional)</span>
+                        </label>
+                        <div class="input-wrapper" [class.error]="f['phone'].invalid && f['phone'].touched">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="phone" formControlName="phone" class="form-input"
+                                placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr">
+                        </div>
+                        @if (f['phone'].invalid && f['phone'].touched) {
+                        <span class="form-error">Please enter a valid Egyptian phone number</span>
+                        }
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label class="form-label" for="password">{{ 'AUTH.PASSWORD' | translate }}</label>
+                        <div class="input-wrapper" [class.error]="f['password'].invalid && f['password'].touched">
+                            <i class="fas fa-lock"></i>
+                            <input [type]="showPassword() ? 'text' : 'password'" id="password"
+                                formControlName="password" class="form-input" placeholder="Create a password"
+                                autocomplete="new-password">
+                            <button type="button" class="input-toggle" (click)="togglePasswordVisibility('password')">
+                                <i [class]="showPassword() ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                            </button>
+                        </div>
+                        @if (f['password'].invalid && f['password'].touched) {
+                        <span class="form-error">
+                            @if (f['password'].errors?.['required']) {
+                            Password is required
+                            } @else if (f['password'].errors?.['minlength']) {
+                            Password must be at least 6 characters
+                            }
+                        </span>
+                        }
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">{{ 'AUTH.CONFIRM_PASSWORD' | translate
+                            }}</label>
+                        <div class="input-wrapper"
+                            [class.error]="f['confirmPassword'].invalid && f['confirmPassword'].touched">
+                            <i class="fas fa-lock"></i>
+                            <input [type]="showConfirmPassword() ? 'text' : 'password'" id="confirmPassword"
+                                formControlName="confirmPassword" class="form-input" placeholder="Confirm your password"
+                                autocomplete="new-password">
+                            <button type="button" class="input-toggle" (click)="togglePasswordVisibility('confirm')">
+                                <i [class]="showConfirmPassword() ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                            </button>
+                        </div>
+                        @if (f['confirmPassword'].invalid && f['confirmPassword'].touched) {
+                        <span class="form-error">
+                            @if (f['confirmPassword'].errors?.['required']) {
+                            Please confirm your password
+                            } @else if (f['confirmPassword'].errors?.['passwordMismatch']) {
+                            Passwords do not match
+                            }
+                        </span>
+                        }
+                    </div>
+
+                    <!-- Terms Agreement -->
+                    <div class="form-group form-checkbox">
+                        <label class="checkbox-label terms-checkbox">
+                            <input type="checkbox" formControlName="agreeTerms">
+                            <span class="checkbox-custom"></span>
+                            <span>
+                                {{ 'AUTH.TERMS_AGREE' | translate }}
+                                <a routerLink="/terms" target="_blank">Terms</a> &
+                                <a routerLink="/privacy" target="_blank">Privacy Policy</a>
+                            </span>
+                        </label>
+                        @if (f['agreeTerms'].invalid && f['agreeTerms'].touched) {
+                        <span class="form-error">You must agree to the terms</span>
+                        }
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" [disabled]="loading()">
+                        @if (loading()) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Creating Account...
+                        } @else {
+                        <i class="fas fa-user-plus"></i>
+                        {{ 'AUTH.REGISTER' | translate }}
+                        }
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span>{{ 'AUTH.OR_LOGIN_WITH' | translate }}</span>
+                </div>
+
+                <!-- Social Login -->
+                <div class="social-login">
+                    <button type="button" class="btn btn-social btn-google" (click)="loginWithGoogle()">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

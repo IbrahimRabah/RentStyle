@@ -1,0 +1,274 @@
+<div class="product-page">
+    @if (loading()) {
+    <!-- Loading State -->
+    <div class="container">
+        <div class="product-layout">
+            <div class="product-gallery">
+                <div class="skeleton skeleton--gallery"></div>
+            </div>
+            <div class="product-info">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--text"></div>
+                <div class="skeleton skeleton--price"></div>
+            </div>
+        </div>
+    </div>
+    } @else if (product()) {
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a routerLink="/">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a routerLink="/browse">Browse</a>
+            <i class="fas fa-chevron-right"></i>
+            <a [routerLink]="['/browse']" [queryParams]="{category: product()!.category}">
+                {{ product()!.category === 'dress' ? 'Dresses' : 'Suits' }}
+            </a>
+            <i class="fas fa-chevron-right"></i>
+            <span>{{ product()!.title }}</span>
+        </nav>
+
+        <div class="product-layout">
+            <!-- Image Gallery -->
+            <div class="product-gallery">
+                <div class="gallery-main">
+                    <button class="gallery-nav gallery-nav--prev" (click)="prevImage()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <img [src]="currentImage" [alt]="product()!.title">
+                    <button class="gallery-nav gallery-nav--next" (click)="nextImage()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Badges -->
+                    @if (product()!.isFeatured) {
+                    <span class="gallery-badge badge badge-primary">Featured</span>
+                    }
+                </div>
+
+                <div class="gallery-thumbnails">
+                    @for (image of product()!.images; track image.id; let i = $index) {
+                    <button class="thumbnail" [class.active]="selectedImageIndex() === i" (click)="selectImage(i)">
+                        <img [src]="image.thumbnailUrl || image.url" [alt]="product()!.title + ' - Image ' + (i + 1)">
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <div class="product-header">
+                    <span class="product-category">{{ product()!.category === 'dress' ? 'Dress' : 'Suit' }}</span>
+                    <h1 class="product-title">{{ product()!.title }}</h1>
+
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            @for (star of getStars(product()!.rating); track $index) {
+                            <i [class]="star"></i>
+                            }
+                            <span class="rating-count">({{ product()!.reviewCount }} reviews)</span>
+                        </div>
+                        <span class="product-rentals">{{ product()!.rentalCount }} rentals</span>
+                    </div>
+                </div>
+
+                <div class="product-pricing">
+                    <div class="price-main">
+                        <span class="price-amount">{{ product()!.pricePerDay | number:'1.0-0' }}</span>
+                        <span class="price-currency">{{ 'COMMON.EGP' | translate }}</span>
+                        <span class="price-period">/ {{ 'PRODUCT.PER_DAY' | translate }}</span>
+                    </div>
+                    @if ((product()!.deposit ?? 0) > 0) {
+                    <p class="price-deposit">
+                        <i class="fas fa-info-circle"></i>
+                        Deposit: {{ product()!.deposit | number:'1.0-0' }} EGP
+                    </p>
+                    }
+                </div>
+
+                <!-- Colors -->
+                @if (product()!.colors && product()!.colors.length > 0) {
+                <div class="product-colors">
+                    <h4>{{ 'BROWSE.COLOR' | translate }}</h4>
+                    <div class="color-options">
+                        @for (color of product()!.colors; track color) {
+                        <span class="color-swatch" [style.background-color]="color" [title]="color"></span>
+                        }
+                    </div>
+                </div>
+                }
+
+                <!-- Sizes -->
+                @if (product()!.sizes && product()!.sizes.length > 0) {
+                <div class="product-sizes">
+                    <h4>{{ 'BROWSE.SIZE' | translate }}</h4>
+                    <div class="size-options">
+                        @for (size of product()!.sizes; track size.size) {
+                        <span class="size-tag" [class.unavailable]="!size.isAvailable">
+                            {{ size.size }}
+                        </span>
+                        }
+                    </div>
+                </div>
+                }
+
+                <!-- Weight Range -->
+                <div class="product-weight">
+                    <h4>{{ 'PRODUCT.WEIGHT_RANGE' | translate }}</h4>
+                    <p>{{ product()!.weightRange.min }} - {{ product()!.weightRange.max }} kg</p>
+                </div>
+
+                <!-- Rental Section -->
+                <div class="rental-section">
+                    <h4>{{ 'PRODUCT.SELECT_DATE' | translate }}</h4>
+
+                    <div class="date-picker">
+                        <div class="date-input">
+                            <label>Start Date</label>
+                            <input type="date" class="form-input" [min]="minDate" [ngModel]="startDate()"
+                                (ngModelChange)="startDate.set($event); onDateChange()">
+                        </div>
+                        <div class="date-input">
+                            <label>End Date</label>
+                            <input type="date" class="form-input" [min]="startDate() || minDate" [ngModel]="endDate()"
+                                (ngModelChange)="endDate.set($event); onDateChange()">
+                        </div>
+                    </div>
+
+                    @if (startDate() && endDate()) {
+                    <div class="rental-summary">
+                        <div class="summary-row">
+                            <span>{{ rentalDays() }} day(s) × {{ product()!.pricePerDay | number:'1.0-0' }} EGP</span>
+                            <span class="summary-total">{{ totalPrice() | number:'1.0-0' }} EGP</span>
+                        </div>
+                    </div>
+
+                    @if (isAvailable() === null) {
+                    <button class="btn btn-secondary btn-lg btn-block" [disabled]="checkingAvailability()"
+                        (click)="checkAvailability()">
+                        @if (checkingAvailability()) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                        } @else {
+                        <i class="fas fa-calendar-check"></i>
+                        }
+                        {{ 'PRODUCT.CHECK_AVAILABILITY' | translate }}
+                    </button>
+                    } @else if (isAvailable()) {
+                    <div class="availability-status available">
+                        <i class="fas fa-check-circle"></i>
+                        {{ 'PRODUCT.AVAILABLE' | translate }} for selected dates!
+                    </div>
+                    <button class="btn btn-primary btn-lg btn-block" (click)="proceedToRent()">
+                        <i class="fas fa-shopping-bag"></i>
+                        {{ 'PRODUCT.RENT_NOW' | translate }}
+                    </button>
+                    } @else {
+                    <div class="availability-status unavailable">
+                        <i class="fas fa-times-circle"></i>
+                        {{ 'PRODUCT.UNAVAILABLE' | translate }} for selected dates
+                    </div>
+                    <button class="btn btn-secondary btn-lg btn-block" disabled>
+                        Select Different Dates
+                    </button>
+                    }
+                    }
+                </div>
+
+                <!-- Actions -->
+                <div class="product-actions">
+                    <button class="btn btn-outline" (click)="toggleWishlist()">
+                        <i class="far fa-heart"></i>
+                        {{ 'PRODUCT.ADD_TO_WISHLIST' | translate }}
+                    </button>
+                </div>
+
+                <!-- Vendor Info -->
+                <div class="vendor-info">
+                    <div class="vendor-avatar">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="vendor-details">
+                        <span class="vendor-name">{{ product()!.vendorName }}</span>
+                        <span class="vendor-verified">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Vendor
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn" [class.active]="activeTab() === 'details'" (click)="setActiveTab('details')">
+                    {{ 'PRODUCT.DETAILS' | translate }}
+                </button>
+                <button class="tab-btn" [class.active]="activeTab() === 'size-guide'"
+                    (click)="setActiveTab('size-guide')">
+                    {{ 'PRODUCT.SIZE_GUIDE' | translate }}
+                </button>
+                <button class="tab-btn" [class.active]="activeTab() === 'reviews'" (click)="setActiveTab('reviews')">
+                    {{ 'PRODUCT.REVIEWS' | translate }} ({{ product()!.reviewCount }})
+                </button>
+            </div>
+
+            <div class="tabs-content">
+                @if (activeTab() === 'details') {
+                <div class="tab-panel">
+                    <h3>{{ 'PRODUCT.DESCRIPTION' | translate }}</h3>
+                    <p>{{ product()!.description }}</p>
+
+                    @if (product()!.tags && product()!.tags.length > 0) {
+                    <div class="product-tags">
+                        @for (tag of product()!.tags; track tag) {
+                        <span class="tag">#{{ tag }}</span>
+                        }
+                    </div>
+                    }
+                </div>
+                }
+
+                @if (activeTab() === 'size-guide') {
+                <div class="tab-panel">
+                    <h3>{{ 'PRODUCT.SIZE_GUIDE' | translate }}</h3>
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>Bust (cm)</th>
+                                <th>Waist (cm)</th>
+                                <th>Hips (cm)</th>
+                                <th>Length (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (size of product()!.sizes; track size.size) {
+                            <tr [class.unavailable]="!size.isAvailable">
+                                <td>{{ size.size }}</td>
+                                <td>{{ size.measurements?.bust || '-' }}</td>
+                                <td>{{ size.measurements?.waist || '-' }}</td>
+                                <td>{{ size.measurements?.hips || '-' }}</td>
+                                <td>{{ size.measurements?.length || '-' }}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+
+                @if (activeTab() === 'reviews') {
+                <div class="tab-panel">
+                    <h3>{{ 'PRODUCT.REVIEWS' | translate }}</h3>
+                    @if (product()!.reviewCount === 0) {
+                    <p class="no-reviews">No reviews yet. Be the first to review!</p>
+                    } @else {
+                    <p>Reviews will be displayed here</p>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    }
+</div>

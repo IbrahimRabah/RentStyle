@@ -1,0 +1,191 @@
+<div class="browse-page">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="browse-header">
+            <div class="browse-header__text">
+                <h1>{{ 'BROWSE.TITLE' | translate }}</h1>
+                @if (totalCount() > 0) {
+                <p>{{ 'BROWSE.ITEMS_FOUND' | translate: { count: totalCount() } }}</p>
+                }
+            </div>
+
+            <!-- Search Bar -->
+            <div class="browse-search">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="form-input" [placeholder]="'COMMON.SEARCH' | translate"
+                        [(ngModel)]="searchTerm" (keyup.enter)="onSearch()">
+                    @if (searchTerm()) {
+                    <button class="search-clear" (click)="searchTerm.set(''); onSearch()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="browse-content">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" [class.open]="filtersOpen()">
+                <div class="filters-header">
+                    <h3>
+                        <i class="fas fa-sliders-h"></i>
+                        {{ 'BROWSE.FILTERS' | translate }}
+                    </h3>
+                    <button class="filters-close" (click)="toggleFilters()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="filters-body">
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">{{ 'BROWSE.CATEGORY' | translate }}</h4>
+                        <div class="filter-options">
+                            @for (cat of categories; track cat.value) {
+                            <label class="filter-radio">
+                                <input type="radio" name="category" [value]="cat.value"
+                                    [checked]="selectedCategory() === cat.value" (change)="onCategoryChange(cat.value)">
+                                <span class="radio-custom"></span>
+                                <span class="radio-label">{{ cat.label }}</span>
+                            </label>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Size Filter -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">{{ 'BROWSE.SIZE' | translate }}</h4>
+                        <div class="filter-sizes">
+                            @for (size of sizes; track size) {
+                            <button class="size-btn" [class.active]="selectedSizes().includes(size)"
+                                (click)="toggleSize(size)">
+                                {{ size }}
+                            </button>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Color Filter -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">{{ 'BROWSE.COLOR' | translate }}</h4>
+                        <div class="filter-colors">
+                            @for (color of colors; track color.value) {
+                            <button class="color-btn" [class.active]="selectedColors().includes(color.value)"
+                                [style.background-color]="color.value" [title]="color.name"
+                                (click)="toggleColor(color.value)">
+                                @if (selectedColors().includes(color.value)) {
+                                <i class="fas fa-check"></i>
+                                }
+                            </button>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">{{ 'BROWSE.PRICE_RANGE' | translate }}</h4>
+                        <div class="price-inputs">
+                            <div class="price-input">
+                                <label>Min</label>
+                                <input type="number" class="form-input" [value]="priceMin()"
+                                    (input)="priceMin.set($any($event.target).value)" min="0" max="5000">
+                            </div>
+                            <span class="price-separator">-</span>
+                            <div class="price-input">
+                                <label>Max</label>
+                                <input type="number" class="form-input" [value]="priceMax()"
+                                    (input)="priceMax.set($any($event.target).value)" min="0" max="5000">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filters-footer">
+                    <button class="btn btn-secondary" (click)="clearFilters()">
+                        {{ 'BROWSE.CLEAR_FILTERS' | translate }}
+                    </button>
+                    <button class="btn btn-primary" (click)="applyFilters()">
+                        Apply Filters
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Overlay for mobile -->
+            @if (filtersOpen()) {
+            <div class="filters-overlay" (click)="toggleFilters()"></div>
+            }
+
+            <!-- Products Grid -->
+            <main class="products-section">
+                <!-- Toolbar -->
+                <div class="browse-toolbar">
+                    <button class="btn btn-secondary filters-toggle" (click)="toggleFilters()">
+                        <i class="fas fa-sliders-h"></i>
+                        {{ 'BROWSE.FILTERS' | translate }}
+                        @if (activeFiltersCount > 0) {
+                        <span class="filters-badge">{{ activeFiltersCount }}</span>
+                        }
+                    </button>
+
+                    <div class="browse-sort">
+                        <label>{{ 'BROWSE.SORT_BY' | translate }}:</label>
+                        <select class="form-select" [value]="selectedSort()"
+                            (change)="onSortChange($any($event.target).value)">
+                            @for (option of sortOptions; track option.value) {
+                            <option [value]="option.value">{{ option.label }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                @if (loading()) {
+                <div class="products-grid">
+                    @for (i of [1,2,3,4,5,6,7,8]; track i) {
+                    <div class="product-skeleton">
+                        <div class="skeleton skeleton--image"></div>
+                        <div class="skeleton skeleton--text"></div>
+                        <div class="skeleton skeleton--text skeleton--short"></div>
+                    </div>
+                    }
+                </div>
+                } @else if (products().length === 0) {
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <div class="empty-state__icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>{{ 'BROWSE.NO_RESULTS' | translate }}</h3>
+                    <p>Try adjusting your filters or search term</p>
+                    <button class="btn btn-primary" (click)="clearFilters()">
+                        {{ 'BROWSE.CLEAR_FILTERS' | translate }}
+                    </button>
+                </div>
+                } @else {
+                <!-- Products -->
+                <div class="products-grid">
+                    @for (product of products(); track product.id) {
+                    <app-product-card [product]="product" (wishlistToggle)="onWishlistToggle($event)"
+                        (quickView)="onQuickView($event)"></app-product-card>
+                    }
+                </div>
+
+                <!-- Load More -->
+                @if (hasMore()) {
+                <div class="load-more">
+                    <button class="btn btn-secondary btn-lg" [disabled]="loadingMore()" (click)="loadMore()">
+                        @if (loadingMore()) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading...
+                        } @else {
+                        Load More
+                        }
+                    </button>
+                </div>
+                }
+                }
+            </main>
+        </div>
+    </div>
+</div>

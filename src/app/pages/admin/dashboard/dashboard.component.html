@@ -1,0 +1,56 @@
+<div class="admin-dashboard">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>{{ 'ADMIN.DASHBOARD' | translate }}</h1>
+            <p>Manage your platform from here</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card__icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="stat-card__content">
+                    <span class="stat-card__value">{{ stats()?.totalRentals || 0 }}</span>
+                    <span class="stat-card__label">{{ 'ADMIN.DAILY_RENTALS' | translate }}</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon success"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-card__content">
+                    <span class="stat-card__value">{{ stats()?.activeRentals || 0 }}</span>
+                    <span class="stat-card__label">Active Rentals</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon primary"><i class="fas fa-coins"></i></div>
+                <div class="stat-card__content">
+                    <span class="stat-card__value">{{ (stats()?.totalRevenue || 0) | number:'1.0-0' }}</span>
+                    <span class="stat-card__label">{{ 'ADMIN.REVENUE' | translate }} (EGP)</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon warning"><i class="fas fa-clock"></i></div>
+                <div class="stat-card__content">
+                    <span class="stat-card__value">{{ stats()?.completedRentals || 0 }}</span>
+                    <span class="stat-card__label">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Menu -->
+        <div class="admin-menu">
+            <h2>Management</h2>
+            <div class="menu-grid">
+                @for (item of menuItems; track item.link) {
+                <a [routerLink]="item.link" class="menu-card">
+                    <div class="menu-card__icon"><i [class]="item.icon"></i></div>
+                    <span class="menu-card__label">{{ item.label }}</span>
+                    @if (item.badge) {
+                    <span class="menu-card__badge">{{ item.badge }}</span>
+                    }
+                </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

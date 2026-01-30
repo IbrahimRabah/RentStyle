@@ -1,0 +1,79 @@
+<div class="my-rentals-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>{{ 'NAV.MY_RENTALS' | translate }}</h1>
+            <p>Track and manage your rental history</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="rentals-tabs">
+            <button class="tab-btn" [class.active]="activeTab() === 'all'" (click)="setActiveTab('all')">
+                All Rentals
+            </button>
+            <button class="tab-btn" [class.active]="activeTab() === 'active'" (click)="setActiveTab('active')">
+                Active
+            </button>
+            <button class="tab-btn" [class.active]="activeTab() === 'completed'" (click)="setActiveTab('completed')">
+                Completed
+            </button>
+        </div>
+
+        @if (loading()) {
+        <div class="rentals-loading">
+            @for (i of [1, 2, 3]; track i) {
+            <div class="rental-skeleton skeleton"></div>
+            }
+        </div>
+        } @else if (filteredRentals.length === 0) {
+        <div class="empty-state">
+            <div class="empty-state__icon">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            <h3>No rentals found</h3>
+            <p>You haven't made any rentals yet.</p>
+            <a routerLink="/browse" class="btn btn-primary">
+                Browse Collection
+            </a>
+        </div>
+        } @else {
+        <div class="rentals-list">
+            @for (rental of filteredRentals; track rental.id) {
+            <div class="rental-card">
+                <div class="rental-card__image">
+                    <img [src]="rental.product?.images?.[0]?.url || 'assets/images/placeholder.jpg'"
+                        [alt]="rental.product?.title">
+                </div>
+                <div class="rental-card__content">
+                    <div class="rental-card__header">
+                        <h3>{{ rental.product?.title || 'Product' }}</h3>
+                        <span class="badge" [class]="getStatusClass(rental.status)">
+                            {{ rental.status | titlecase }}
+                        </span>
+                    </div>
+                    <div class="rental-card__details">
+                        <div class="detail">
+                            <i class="fas fa-calendar"></i>
+                            <span>{{ rental.startDate | date:'mediumDate' }} - {{ rental.endDate | date:'mediumDate'
+                                }}</span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-clock"></i>
+                            <span>{{ rental.totalDays }} days</span>
+                        </div>
+                        <div class="detail">
+                            <i class="fas fa-money-bill"></i>
+                            <span>{{ rental.totalPrice }} EGP</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rental-card__actions">
+                    <a [routerLink]="['/rental', rental.id]" class="btn btn-secondary btn-sm">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</div>

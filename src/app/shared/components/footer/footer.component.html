@@ -1,0 +1,102 @@
+<footer class="footer">
+    <div class="footer__top container">
+        <div class="footer__grid">
+            <!-- Brand Column -->
+            <div class="footer__brand">
+                <a routerLink="/" class="footer__logo">
+                    <span class="footer__logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </span>
+                    <span class="footer__logo-text gradient-text">{{ 'APP.NAME' | translate }}</span>
+                </a>
+                <p class="footer__description">
+                    {{ 'FOOTER.ABOUT_DESC' | translate }}
+                </p>
+
+                <!-- Social Links -->
+                <div class="footer__social">
+                    @for (social of socialLinks; track social.label) {
+                    <a [href]="social.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.label"
+                        class="footer__social-link">
+                        <i [class]="social.icon"></i>
+                    </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer__column">
+                <h4 class="footer__title">{{ 'FOOTER.QUICK_LINKS' | translate }}</h4>
+                <ul class="footer__links">
+                    <li><a routerLink="/">{{ 'NAV.HOME' | translate }}</a></li>
+                    <li><a routerLink="/browse">{{ 'NAV.BROWSE' | translate }}</a></li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'dress'}">{{ 'NAV.DRESSES' | translate }}</a>
+                    </li>
+                    <li><a routerLink="/browse" [queryParams]="{category: 'suit'}">{{ 'NAV.SUITS' | translate }}</a>
+                    </li>
+                    <li><a routerLink="/how-it-works">{{ 'NAV.HOW_IT_WORKS' | translate }}</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer__column">
+                <h4 class="footer__title">{{ 'FOOTER.SUPPORT' | translate }}</h4>
+                <ul class="footer__links">
+                    <li><a routerLink="/faq">{{ 'FOOTER.FAQ' | translate }}</a></li>
+                    <li><a routerLink="/help">{{ 'FOOTER.HELP_CENTER' | translate }}</a></li>
+                    <li><a routerLink="/contact">{{ 'FOOTER.CONTACT_US' | translate }}</a></li>
+                    <li><a routerLink="/privacy">{{ 'FOOTER.PRIVACY_POLICY' | translate }}</a></li>
+                    <li><a routerLink="/terms">{{ 'FOOTER.TERMS' | translate }}</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer__column">
+                <h4 class="footer__title">{{ 'FOOTER.CONTACT_US' | translate }}</h4>
+                <ul class="footer__contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cairo, Egypt</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span dir="ltr">+20 100 123 4567</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info&#64;rentstyle.com</span>
+                    </li>
+                </ul>
+
+                <!-- Newsletter -->
+                <div class="footer__newsletter">
+                    <h5>Stay Updated</h5>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="form-input">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer__bottom">
+        <div class="container">
+            <p class="footer__copyright">
+                © {{ currentYear }} {{ 'APP.NAME' | translate }}. All rights reserved.
+            </p>
+            <div class="footer__payment">
+                <span>We Accept:</span>
+                <div class="footer__payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-apple-pay"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,283 @@
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero__background">
+        <div class="hero__gradient"></div>
+        <div class="hero__shapes">
+            <div class="shape shape--1"></div>
+            <div class="shape shape--2"></div>
+            <div class="shape shape--3"></div>
+        </div>
+    </div>
+
+    <div class="hero__content container">
+        <div class="hero__text animate-fade-in-up">
+            <span class="hero__badge">
+                <i class="fas fa-sparkles"></i>
+                Premium Fashion Rental
+            </span>
+            <h1 class="hero__title">
+                <span class="gradient-text">{{ 'HOME.HERO_TITLE' | translate }}</span>
+            </h1>
+            <p class="hero__subtitle">
+                {{ 'HOME.HERO_SUBTITLE' | translate }}
+            </p>
+            <div class="hero__actions">
+                <a routerLink="/browse" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search"></i>
+                    {{ 'HOME.CTA_BROWSE' | translate }}
+                </a>
+                <a routerLink="/auth/register" [queryParams]="{role: 'vendor'}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-store"></i>
+                    {{ 'HOME.CTA_BECOME_VENDOR' | translate }}
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero__stats">
+                <div class="stat">
+                    <span class="stat__number">500+</span>
+                    <span class="stat__label">Designer Items</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__number">2000+</span>
+                    <span class="stat__label">Happy Customers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__number">4.9</span>
+                    <span class="stat__label">Average Rating</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero__visual animate-fade-in delay-2">
+            <div class="hero__image-wrapper">
+                <div class="hero__image-main glass">
+                    <img src="assets/images/hero-dress.jpg" alt="Designer Dress" loading="eager">
+                </div>
+                <div class="hero__image-secondary glass animate-float">
+                    <img src="assets/images/hero-suit.jpg" alt="Designer Suit" loading="eager">
+                </div>
+                <div class="hero__floating-card glass animate-float delay-3">
+                    <i class="fas fa-star"></i>
+                    <span>Top Rated</span>
+                </div>
+                <div class="hero__floating-price glass animate-float delay-5">
+                    <span class="label">From</span>
+                    <span class="price">150 EGP</span>
+                    <span class="period">/day</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Find the perfect outfit for your special occasion</p>
+        </div>
+
+        <div class="categories__grid">
+            <a routerLink="/browse" [queryParams]="{category: 'dress'}" class="category-card category-card--dresses">
+                <div class="category-card__overlay"></div>
+                <div class="category-card__content">
+                    <i class="fas fa-gem"></i>
+                    <h3>{{ 'NAV.DRESSES' | translate }}</h3>
+                    <p>Elegant dresses for every occasion</p>
+                    <span class="category-card__cta">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+
+            <a routerLink="/browse" [queryParams]="{category: 'suit'}" class="category-card category-card--suits">
+                <div class="category-card__overlay"></div>
+                <div class="category-card__content">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>{{ 'NAV.SUITS' | translate }}</h3>
+                    <p>Premium suits for a sharp look</p>
+                    <span class="category-card__cta">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">{{ 'HOME.FEATURED' | translate }}</h2>
+                <p class="section-subtitle">Handpicked selections from our collection</p>
+            </div>
+            <a routerLink="/browse" class="btn btn-outline">
+                View All <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        @if (loading()) {
+        <div class="products-grid">
+            @for (i of [1,2,3,4]; track i) {
+            <div class="product-skeleton">
+                <div class="skeleton skeleton--image"></div>
+                <div class="skeleton skeleton--text"></div>
+                <div class="skeleton skeleton--text skeleton--short"></div>
+            </div>
+            }
+        </div>
+        } @else {
+        <div class="products-grid">
+            @for (product of featuredProducts(); track product.id) {
+            <app-product-card [product]="product" (wishlistToggle)="onWishlistToggle($event)"
+                (quickView)="onQuickView($event)"></app-product-card>
+            }
+        </div>
+        }
+    </div>
+</section>
+
+<!-- Why Rent Section -->
+<section class="why-rent section">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <h2 class="section-title">{{ 'HOME.WHY_RENT' | translate }}</h2>
+            <p class="section-subtitle">Discover the benefits of renting designer fashion</p>
+        </div>
+
+        <div class="why-rent__grid">
+            @for (feature of whyRentFeatures; track feature.titleKey; let i = $index) {
+            <div class="feature-card animate-fade-in-up" [style.animation-delay]="i * 0.1 + 's'">
+                <div class="feature-card__icon">
+                    <i [class]="feature.icon"></i>
+                </div>
+                <h3 class="feature-card__title">{{ feature.titleKey | translate }}</h3>
+                <p class="feature-card__description">{{ feature.descKey | translate }}</p>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works section">
+    <div class="container">
+        <div class="section-header section-header--center">
+            <h2 class="section-title">{{ 'NAV.HOW_IT_WORKS' | translate }}</h2>
+            <p class="section-subtitle">Renting has never been easier</p>
+        </div>
+
+        <div class="how-it-works__timeline">
+            @for (step of howItWorksSteps; track step.number; let i = $index; let last = $last) {
+            <div class="step animate-fade-in-up" [style.animation-delay]="i * 0.15 + 's'">
+                <div class="step__number">{{ step.number }}</div>
+                <div class="step__icon">
+                    <i [class]="step.icon"></i>
+                </div>
+                <h3 class="step__title">{{ step.title }}</h3>
+                <p class="step__description">{{ step.description }}</p>
+                @if (!last) {
+                <div class="step__connector"></div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Trending Dresses -->
+<section class="trending section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Trending Dresses</h2>
+                <p class="section-subtitle">Most popular dresses this week</p>
+            </div>
+            <a routerLink="/browse" [queryParams]="{category: 'dress'}" class="btn btn-outline">
+                View All <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="products-grid products-grid--4">
+            @for (product of trendingDresses(); track product.id) {
+            <app-product-card [product]="product" (wishlistToggle)="onWishlistToggle($event)"
+                (quickView)="onQuickView($event)"></app-product-card>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Trending Suits -->
+<section class="trending section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Trending Suits</h2>
+                <p class="section-subtitle">Most popular suits this week</p>
+            </div>
+            <a routerLink="/browse" [queryParams]="{category: 'suit'}" class="btn btn-outline">
+                View All <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="products-grid products-grid--4">
+            @for (product of trendingSuits(); track product.id) {
+            <app-product-card [product]="product" (wishlistToggle)="onWishlistToggle($event)"
+                (quickView)="onQuickView($event)"></app-product-card>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta section">
+    <div class="container">
+        <div class="cta__card glass">
+            <div class="cta__content">
+                <h2>Ready to Start Renting?</h2>
+                <p>Join thousands of happy customers and find your perfect outfit today.</p>
+                <div class="cta__actions">
+                    <a routerLink="/browse" class="btn btn-primary btn-lg">
+                        Browse Collection
+                    </a>
+                    <a routerLink="/auth/register" class="btn btn-secondary btn-lg">
+                        Create Account
+                    </a>
+                </div>
+            </div>
+            <div class="cta__decoration">
+                <i class="fas fa-gem"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vendor CTA -->
+<section class="vendor-cta section">
+    <div class="container">
+        <div class="vendor-cta__content">
+            <div class="vendor-cta__text">
+                <h2>Have Designer Items to Rent Out?</h2>
+                <p>Become a vendor and earn money from your wardrobe. Join our platform and reach thousands of potential
+                    renters.</p>
+                <ul class="vendor-cta__benefits">
+                    <li><i class="fas fa-check-circle"></i> Easy listing process</li>
+                    <li><i class="fas fa-check-circle"></i> Secure payments</li>
+                    <li><i class="fas fa-check-circle"></i> Full control over pricing</li>
+                    <li><i class="fas fa-check-circle"></i> Dedicated support</li>
+                </ul>
+                <a routerLink="/auth/register" [queryParams]="{role: 'vendor'}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-store"></i>
+                    Become a Vendor
+                </a>
+            </div>
+            <div class="vendor-cta__image">
+                <img src="assets/images/vendor-cta.jpg" alt="Become a Vendor" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>

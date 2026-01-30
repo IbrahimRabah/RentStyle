@@ -1,0 +1,543 @@
+.product-page {
+    padding: calc(72px + var(--space-6)) 0 var(--space-12);
+    min-height: 100vh;
+}
+
+// Breadcrumb
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    font-size: 0.875rem;
+    flex-wrap: wrap;
+
+    a {
+        color: var(--text-tertiary);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--primary-500);
+        }
+    }
+
+    i {
+        font-size: 0.625rem;
+        color: var(--text-tertiary);
+    }
+
+    span {
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+}
+
+// Layout
+.product-layout {
+    display: grid;
+    gap: var(--space-8);
+
+    @media (min-width: 1024px) {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-12);
+    }
+}
+
+// Gallery
+.product-gallery {
+    position: sticky;
+    top: calc(72px + var(--space-4));
+}
+
+.gallery-main {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--bg-secondary);
+    margin-bottom: var(--space-4);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+
+    &:hover {
+        background: var(--bg-card);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    &--prev {
+        left: var(--space-4);
+    }
+
+    &--next {
+        right: var(--space-4);
+    }
+}
+
+.gallery-badge {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+}
+
+.gallery-thumbnails {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+
+    &::-webkit-scrollbar {
+        height: 4px;
+    }
+}
+
+.thumbnail {
+    flex-shrink: 0;
+    width: 80px;
+    height: 100px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: transparent;
+    padding: 0;
+
+    &:hover {
+        border-color: var(--primary-300);
+    }
+
+    &.active {
+        border-color: var(--primary-500);
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// Product Info
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.product-header {
+    .product-category {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--primary-500);
+        margin-bottom: var(--space-2);
+    }
+
+    .product-title {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+        margin-bottom: var(--space-3);
+    }
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    i {
+        color: var(--accent-400);
+        font-size: 0.875rem;
+    }
+
+    .rating-count {
+        margin-left: var(--space-2);
+        color: var(--text-tertiary);
+        font-size: 0.875rem;
+    }
+}
+
+.product-rentals {
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+}
+
+// Pricing
+.product-pricing {
+    padding: var(--space-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.price-main {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+
+    .price-amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-600);
+    }
+
+    .price-currency {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary-600);
+    }
+
+    .price-period {
+        font-size: 1rem;
+        color: var(--text-tertiary);
+    }
+}
+
+.price-deposit {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+
+    i {
+        color: var(--info-500);
+    }
+}
+
+// Colors & Sizes
+.product-colors,
+.product-sizes,
+.product-weight {
+    h4 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-secondary);
+        margin-bottom: var(--space-3);
+    }
+}
+
+.color-options {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--bg-card);
+    box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.size-options {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.size-tag {
+    min-width: 44px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+
+    &.unavailable {
+        opacity: 0.5;
+        text-decoration: line-through;
+    }
+}
+
+.product-weight p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+// Rental Section
+.rental-section {
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+
+    h4 {
+        font-size: 1rem;
+        margin-bottom: var(--space-4);
+    }
+}
+
+.date-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.date-input {
+    label {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--text-tertiary);
+        margin-bottom: var(--space-2);
+    }
+
+    .form-input {
+        width: 100%;
+    }
+}
+
+.rental-summary {
+    padding: var(--space-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .summary-total {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary-600);
+    }
+}
+
+.availability-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+
+    &.available {
+        background: rgba(34, 197, 94, 0.1);
+        color: var(--success-600);
+    }
+
+    &.unavailable {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--error-600);
+    }
+}
+
+// Actions
+.product-actions {
+    display: flex;
+    gap: var(--space-3);
+
+    .btn {
+        flex: 1;
+    }
+}
+
+// Vendor Info
+.vendor-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.vendor-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-400), var(--secondary-400));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+}
+
+.vendor-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.vendor-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.vendor-verified {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--success-600);
+}
+
+// Tabs
+.product-tabs {
+    margin-top: var(--space-12);
+}
+
+.tabs-header {
+    display: flex;
+    gap: var(--space-2);
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: var(--space-6);
+    overflow-x: auto;
+}
+
+.tab-btn {
+    padding: var(--space-4) var(--space-6);
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+
+    &:hover {
+        color: var(--text-secondary);
+    }
+
+    &.active {
+        color: var(--primary-500);
+        border-bottom-color: var(--primary-500);
+    }
+}
+
+.tab-panel {
+    h3 {
+        font-size: 1.25rem;
+        margin-bottom: var(--space-4);
+    }
+
+    p {
+        line-height: 1.8;
+        color: var(--text-secondary);
+    }
+}
+
+.product-tags {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-top: var(--space-6);
+}
+
+.tag {
+    padding: var(--space-1) var(--space-3);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+}
+
+// Size Table
+.size-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: var(--space-3) var(--space-4);
+        text-align: left;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+        font-weight: 600;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-secondary);
+        background: var(--bg-secondary);
+    }
+
+    tr.unavailable {
+        opacity: 0.5;
+    }
+}
+
+.no-reviews {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+// Skeleton
+.skeleton {
+    &--gallery {
+        aspect-ratio: 3/4;
+        border-radius: var(--radius-xl);
+    }
+
+    &--title {
+        height: 40px;
+        width: 80%;
+        margin-bottom: var(--space-4);
+        border-radius: var(--radius-md);
+    }
+
+    &--text {
+        height: 20px;
+        width: 100%;
+        margin-bottom: var(--space-3);
+        border-radius: var(--radius-sm);
+    }
+
+    &--price {
+        height: 60px;
+        width: 50%;
+        border-radius: var(--radius-md);
+    }
+}
+
+// Button Block
+.btn-block {
+    width: 100%;
+}
